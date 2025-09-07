@@ -1,0 +1,404 @@
+
+Frontend
+(1): npm create vite@latest
+	cd frontend
+	npm install
+	
+(2): install dependencies:
+	npm install react-router-dom
+	etc
+	
+	now add tailwind css in a project.
+	(a): npm install tailwindcss @tailwindcss/vite
+	(b): then:import below line in vite.config.js
+		import tailwindcss from '@tailwindcss/vite'
+		and add (tailwindcss(),) in a plugins
+	(c): add below line in index.css
+		@import "tailwindcss";
+	
+	
+(3): cleanup vite+react project
+	delete app.css
+	make changes in app.jsx
+	clean index.css
+	
+(4): Create component folder, pages folder and context folder in src folder.
+	make assets folder in a component folder if you want.
+	
+(5): create components and pages like navbar.jsx, home.jsx, contact.jsx, error.jsx and so on.
+
+(6): add components or pages in app.jsx like <Navbar /> and then import it.
+
+(7): Add React-Router to our website
+	Goto the main.jsx file , remove the StrictMode component and wrap App component in a BrowserRouter component then
+	import BrowserRouter from react-router-dom library.
+	
+	Example:
+		import { createRoot } from "react-dom/client";
+		import "./index.css";
+		import App from "./App.jsx";
+		import { BrowserRouter } from "react-router-dom";
+
+		createRoot(document.getElementById("root")).render(
+  		<BrowserRouter>
+    		<App />
+  		</BrowserRouter>
+);
+
+(8): Now Setup Routes in a App.jsx. import Routes and Route from react-router-dom.
+	 craete and Routes Tag and then add Route tag inside Routes Tag.
+	 The Route tag contains two properties path and element, in a path property we
+	 give a path of router and in a element component we give a element which is
+	 going to be a render if we goes that path.
+	 Example:
+	 
+	 	import React from 'react'
+		import Navbar from './components/Navbar/Navbar'
+		import { Route, Routes } from 'react-router-dom'
+		import Home from './pages/Home/Home'
+		import Cart from './pages/Cart/Cart'
+		import PlaceOrder from './pages/PlaceOrder/PlaceOrder'
+
+		const App = () => {
+		return (
+			<div className='app'>
+			<Navbar />
+			<Routes>
+				<Route path='/' element={<Home />}></Route>
+				<Route path='/cart' element={<Cart />}></Route>
+				<Route path='/order' element={<PlaceOrder />}></Route>
+			</Routes>
+			</div>
+		)
+		}
+
+		export default App
+
+(9): Make a context inside src folder if you want.
+		make an file StoreContext.jsx.
+		inside main.jsx wrap App.jss in StoreContextProvider component.
+		Example of basic ContextProvider:
+			import { createContext } from "react";
+
+			export const StoreContext = createContext(null);
+
+			const StoreContextProvider = (props) => {
+			const contextValue = {};
+			return (
+				<StoreContext.Provider value={contextValue}>
+				{props.children}
+				</StoreContext.Provider>
+			);
+			};
+
+			export default StoreContextProvider;
+
+
+
+// Backend
+(1): Make a backend Folder in a main project folder.
+
+(2): run a command (npm init) in a terminal,
+	 add server.js as entry point.
+
+(3): make a file server.js in a backend folder.
+
+(4): install dependencies:
+	 npm install express mongoose jsonwebtoken bcrypt cors
+	 dotenv body-parser multer stripe validator nodemon
+
+(5): edit the script tag of a package.json file,
+	 remove the test object and add
+	 "server": "nodemon server.js",
+	 now you can run the command (npm run server) in a terminal it start executing the server.js file.
+
+(6): make a these folder in a backend folder,
+	 config
+	 models
+	 middleware
+	 controllers
+	 routes
+	 uploads
+
+(7): make .env file in a backend folder where we can store all environmental variables.
+
+(8): declare the ("type" : "module"), in a packeage.json.
+
+(9): Make a basic structure of server.js, like import express mongoose and etc,
+	import express from "express"
+	import cors from "cors"
+
+	//app config
+	const app = express();
+	const port = 3000
+
+	//middleware
+	app.use(express.json())
+	app.use(cors())
+
+	app.get("/" , (req , res)=>{
+		res.send("Api working")
+	}
+
+	app.listen(port , ()=>{
+		console.log(`server is running on port http://localhost:${port}`)
+	})
+
+(10): you can run your server on a browser and you can also run it on a postman,
+		for postman add a plus icon to run http server, select get method and write (http://localhost:3000/)
+		in a URL field and send a response. if your server is running correctly it shows api working message in
+		a body terminal.
+
+
+//MongoDB Database Connection
+(1): Search MongoDB Atlas on a browser,
+	click on Sign in button and Sign up with Google
+
+(2): Create new project and then add a project name, click next button then click create project button.
+	Click on Create a cluster button, then choose your plan if you are a beginner choose a free one and name
+	your cluster , choose provider and then click on a create Deployment button.
+	Create a username a password and click on create database user button then click choose a connection method.
+	You can choose any of connection method if you have a MongoDB compass then click compass option, download compass
+	or if you have click on I have MongoDB Compass installed button then copy the connection string and press a Done button.
+
+(3): Open a compass app and click on new connection button and paste the connection string which is you copy from
+	a MongoDB Atlas and choose a name and color and click Save and connect button.
+	Now your connection is on a MongoDB compass App.
+
+(4): In network access inside atlas you can also add new ip address, click on add new ip address button,
+	type 0.0.0.0 in a Access List Entry and click on a Confirm button. Now you can access your database with
+	any of ip address.
+
+(5): Open a config folder on a backend and add a new file db.js
+	in this file we write a logic to connect a database with our project.
+	import mongoose in a db.js and add a async function name connectDB, inside this function add await mongoose.connect function
+	in mongoose.connect pass a connection string which is taken from a atlas you can also copy that string from a
+	a MongoDB compass and in the end of connection string add a project name that you want to give that db.
+	Add .then and .catch, inside .then pass one arrow function and add console.log("Database conncected succesfully"),
+	inside .catch pass one arrow function and add console.log("Database does not conncected succesfully").
+	Example:
+
+	import mongoose from "mongoose";
+
+	export const connectDB = async () => {
+	await mongoose
+		.connect(
+		"connection-string/db name"
+		)
+		.then(() => {
+		console.log("Database conncected succesfully");
+		})
+		.catch(() => {
+		console.log("Database does not conncected successfully.");
+		});
+	};
+
+(6): Now you can access that function in a server.js.
+	Run connectDB function after the middleware and import it.
+	Example:
+
+	import express from "express";
+	import cors from "cors";
+	import { connectDB } from "./config/db.js";
+
+	//app config
+	const app = express();
+	const port = 3000;
+
+	//middleware
+	app.use(express.json());
+	app.use(cors());
+
+	//DB connection
+	connectDB();
+
+	app.get("/", (req, res) => {
+	res.send("Api working");
+	});
+
+	app.listen(port, () => {
+	console.log(`server is running on port http://localhost:${port}`);
+	});
+
+(7): Now run your backend server if you got an success message means your database is conncected succesfully if
+	not means your database is not conncected due to some error/mistake
+(8): Now you can work on models
+	to work on models fisrt create a js files that you want a model for like productModel.js/foodModel.js etc
+	inside these models import mongoose and create a schema for your database, to create a schema you can use
+	new mongoose.schema() function. inside mongoose.schema add an object of things that you want for schema.
+	Example:
+
+		import mongoose from "mongoose";
+
+		const foodSchema = new mongoose.Schema({
+		name: { type: String, required: true },
+		description: { type: String, required: true },
+		price: { type: Number, required: true },
+		image: { type: String, required: true },
+		category: { type: String, required: true },
+		});
+(9): From the schema you have to make a model
+	Example:
+
+	import mongoose from "mongoose";
+
+	const foodSchema = new mongoose.Schema({
+	name: { type: String, required: true },
+	description: { type: String, required: true },
+	price: { type: Number, required: true },
+	image: { type: String, required: true },
+	category: { type: String, required: true },
+	});
+
+	const foodModel = mongoose.models.food || mongoose.model("food",foodSchema);
+	export default foodModel;
+
+(10): Now you have to make a js file in a controller like productController.js/ foodController.js etc.
+	import your model in a controller file.
+	add async controller functions to play with your data like addProduct/removeProduct etc.
+	and export that function.
+	Example:
+
+		import foodModel from "../models/foodModel.js";
+		import fs from "fs";
+
+		//Add food item
+		const addFood = async (req , res)=>{
+
+		}
+
+		export {addFood}
+
+(11): Now you can make a js file in routes folder like productRoute.js/foodRoute.js etc.
+	inside your route file you have to import express and a controller function which is in your controller file.
+	you can import multer if you want it.
+	Now you have to make an router using a express router and also export it;
+	Example:
+
+	import express from "express"
+	import { addFood } from "../controllers/foodController.js"
+	import multer from "multer"
+
+	const foodRouter  = express.Router();
+
+	export default foodRouter;
+
+(12): Now you can add api endpoints below db conncection in your server.js file.
+	Example:
+		import express from "express";
+		import cors from "cors";
+		import { connectDB } from "./config/db.js";
+		import foodRouter from "./routes/foodRoute.js";
+
+		//app config
+		const app = express();
+		const port = 3000;
+
+		//middleware
+		app.use(express.json());
+		app.use(cors());
+
+		//DB connection
+		connectDB();
+
+		//api endpoints
+		app.use("/api/food" , foodRouter)
+
+		app.get("/", (req, res) => {
+		res.send("Api working");
+		});
+
+		app.listen(port, () => {
+		console.log(`server is running on port http://localhost:${port}`);
+		});
+
+=> Model->Controller->Route->Server
+=>Step by step flow of a post request
+	Postman/client->server.js->routes->controllers-models->response(success:"true/false")
+	Visual flow:
+		Postman (POST /api/food/add)
+				|
+				v
+		server.js  (entry point - Express app)
+				|
+				v
+		routes/foodRoute.js  
+		-> router.post("/add", upload.single("image"), addFood)
+				|
+				v
+		controllers/foodController.js  
+		-> addFood()  
+		-> create new foodModel({...})
+				|
+				v
+		models/foodModel.js (Mongoose)  
+		-> save() to MongoDB
+				|
+				v
+		Database (MongoDB)
+				|
+				v
+		Response JSON -> Postman
+		{ "success": true, "message": "Food Added Successfully" }
+
+Visual flow of a get request
+	Postman (GET /api/food/list)
+			|
+			v
+	server.js  (entry point - Express app)
+			|
+			v
+	routes/foodRoute.js  
+	-> router.get("/list", getFood)
+			|
+			v
+	controllers/foodController.js  
+	-> getFood()  
+	-> foodModel.find({})
+			|
+			v
+	models/foodModel.js (Mongoose)  
+	-> fetch from MongoDB
+			|
+			v
+	Database (MongoDB)
+			|
+			v
+	Response JSON -> Postman
+	{
+		"success": true,
+		"data": [
+		{ "_id": "1", "name": "Pizza", "price": 500 },
+		{ "_id": "2", "name": "Burger", "price": 300 }
+		]
+	}
+
+
+=> User authentication:
+(1):Make an userController , userRoute and userModel files,
+
+(2):In userModel import mongoose and make a schema through mongoose
+	After Making schema Make a userModel and export it.
+	Example:
+		import mongoose from "mongoose";
+
+		const userSchema = new mongoose.Schema({
+			name: {type: String , required: true},
+			email:{type:String , required:true , unique:true},
+			password:{type:String , required: true},
+			cartData:{type:Object , default:{}}
+		},{minimize:false})
+
+		const userModel = mongoose.models.users || mongoose.model("users" , userSchema)
+		export default userModel;
+
+(3):In userController import userModel , jwt , bcrypt and validator
+	Make loginUser and registerUser async arrow functions and then export it in a object
+
+(4):In userRoute import express and loginUser and registerUser controller functions
+	Make Router using a express
+
+(5):In server.js import userRouter and in api endpoints use it.
+	Ex:app.use("/api/user" , userRouter);
+
+		
