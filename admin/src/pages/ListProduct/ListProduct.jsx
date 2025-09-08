@@ -44,7 +44,8 @@ const ListProduct = ({url}) => {
         {list.map((item, index) => {
           return (
             <div key={index} className="list-table-format">
-              <img src={"http://localhost:3000/images/" + item.image} alt="" />
+              <img src={item.image} alt={item.name} />
+
               <p>{item.name}</p>
               <p>{item.category}</p>
               <p>${item.price}</p>

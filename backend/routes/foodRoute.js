@@ -4,18 +4,11 @@ import multer from "multer";
 
 const foodRouter = express.Router();
 
-//Image storage enigne
-const storage = multer.diskStorage({
-  destination: "uploads",
-  filename: (req, file, cb) => {
-    return cb(null, `${Date.now()}${file.originalname}`);
-  },
-});
-
-const upload = multer({ storage: storage });
+// Multer temporary storage (files will be deleted after upload to Cloudinary)
+const upload = multer({ dest: "uploads/" });
 
 foodRouter.post("/add", upload.single("image"), addFood);
-foodRouter.get("/list" , listFood)
-foodRouter.post("/remove" , removeFood)
+foodRouter.get("/list", listFood);
+foodRouter.post("/remove", removeFood);
 
 export default foodRouter;
