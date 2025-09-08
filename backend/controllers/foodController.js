@@ -1,32 +1,44 @@
 import foodModel from "../models/foodModel.js";
 import cloudinary from "../config/cloudinary.js";
-import fs from "fs";
+
+// helper to upload buffer directly
+const uploadFromBuffer = (fileBuffer) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder: "food-delivery" },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result);
+      }
+    );
+    stream.end(fileBuffer);
+  });
+};
 
 // Add food item
 const addFood = async (req, res) => {
   try {
-    // Upload to Cloudinary
-    const result = await cloudinary.uploader.upload(req.file.path, {
-      folder: "food-delivery",
-    });
+    let result = null;
 
-    // remove temp file after upload
-    fs.unlinkSync(req.file.path);
+    if (req.file) {
+      // upload buffer instead of file path
+      result = await uploadFromBuffer(req.file.buffer);
+    }
 
     const food = new foodModel({
       name: req.body.name,
       description: req.body.description,
       price: req.body.price,
       category: req.body.category,
-      image: result.secure_url,   // URL from Cloudinary
-      imageId: result.public_id,  // public_id for deletion
+      image: result?.secure_url || "",
+      imageId: result?.public_id || "",
     });
 
     await food.save();
     res.json({ success: true, message: "Food Added Successfully", food });
   } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: "Error while adding food" });
+    console.error(error);
+    res.status(500).json({ success: false, message: "Error while adding food" });
   }
 };
 
@@ -36,8 +48,8 @@ const listFood = async (req, res) => {
     const foods = await foodModel.find({});
     res.json({ success: true, data: foods });
   } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: "Error to list the foods" });
+    console.error(error);
+    res.status(500).json({ success: false, message: "Error to list the foods" });
   }
 };
 
@@ -49,15 +61,17 @@ const removeFood = async (req, res) => {
       return res.json({ success: false, message: "Food not found" });
     }
 
-    // Delete from Cloudinary
-    await cloudinary.uploader.destroy(food.imageId);
+    // Delete from Cloudinary if exists
+    if (food.imageId) {
+      await cloudinary.uploader.destroy(food.imageId);
+    }
 
     await foodModel.findByIdAndDelete(req.body.id);
 
     res.json({ success: true, message: "Food Removed Successfully" });
   } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: "Error to remove food" });
+    console.error(error);
+    res.status(500).json({ success: false, message: "Error to remove food" });
   }
 };
 

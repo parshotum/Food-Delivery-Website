@@ -4,8 +4,9 @@ import multer from "multer";
 
 const foodRouter = express.Router();
 
-// Multer temporary storage (files will be deleted after upload to Cloudinary)
-const upload = multer({ dest: "uploads/" });
+// Multer memory storage (keeps file in memory, no disk write)
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
 
 foodRouter.post("/add", upload.single("image"), addFood);
 foodRouter.get("/list", listFood);

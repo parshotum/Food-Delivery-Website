@@ -1,7 +1,6 @@
+// backend/config/cloudinary.js
 import { v2 as cloudinary } from "cloudinary";
-import dotenv from "dotenv";
-
-dotenv.config();
+import "dotenv/config";   // loads .env automatically
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
