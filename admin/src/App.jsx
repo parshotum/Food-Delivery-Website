@@ -5,7 +5,7 @@ import AddProduct from "./pages/AddProduct/AddProduct"
 import ListProduct from "./pages/ListProduct/ListProduct"
 import Orders from "./pages/Orders/Orders"
 function App() {
-  const url = "https://food-delivery-website-backend-20.vercel.app/"
+  const url = "https://food-delivery-website-backend-20.vercel.app"
   return (
     <div>
       <Navbar />
