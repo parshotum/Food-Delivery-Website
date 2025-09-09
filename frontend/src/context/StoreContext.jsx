@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 export const StoreContext = createContext(null);
 
@@ -21,6 +22,7 @@ const StoreContextProvider = (props) => {
         { itemId },
         { headers: { token } }
       );
+      toast.success("Product added to cart")
     }
   };
 
@@ -32,6 +34,7 @@ const StoreContextProvider = (props) => {
         { itemId },
         { headers: { token } }
       );
+      toast.info("Product removed from cart")
     }
   };
 

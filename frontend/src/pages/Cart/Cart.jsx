@@ -3,11 +3,19 @@ import "./Cart.css";
 import { StoreContext } from "../../context/StoreContext";
 import { X } from "lucide-react";
 import {useNavigate} from "react-router-dom"
+import {toast} from "react-toastify"
 
 const Cart = () => {
-  const { cartItems, food_list, removeFromCart, getTotalCartAmount , url } =
+  const { cartItems, food_list, removeFromCart, getTotalCartAmount , token } =
     useContext(StoreContext);
   const navigate = useNavigate();
+    const handleCheckout = () => {
+    if (!token) {
+      toast.error("You must be logged in to proceed to checkout!"); // <-- show toast
+      return;
+    }
+    navigate("/order"); // go to order page if logged in
+  };
   return (
     <div className="cart">
       <div className="cart-items">
@@ -24,9 +32,9 @@ const Cart = () => {
         {food_list.map((item, index) => {
           if (cartItems[item._id] > 0) {
             return (
-              <div>
+              <div key={index}>
                 <div className="cart-items-title cart-items-item">
-                  <img src={`${url}/images/`+item.image} alt="" />
+                  <img src={item.image} alt={item.name} />
                   <p>{item.name}</p>
                   <p>${item.price}</p>
                   <p>{cartItems[item._id]}</p>
@@ -61,7 +69,7 @@ const Cart = () => {
               <b>${getTotalCartAmount()===0?0: getTotalCartAmount()+2}</b>
             </div>
           </div>
-          <button onClick={()=>navigate("/order")}>PROCEED TO CHECKOUT</button>
+          <button onClick={handleCheckout}>PROCEED TO CHECKOUT</button>
         </div>
         <div className="cart-promocode">
           <div>
