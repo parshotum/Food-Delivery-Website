@@ -9,6 +9,7 @@ const StoreContextProvider = (props) => {
   const url = import.meta.env.VITE_BACKEND_URL;
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([]);
+  const [loading, setLoading] = useState(true); // 🔹 added loading state
 
   const addToCart = async (itemId) => {
     if (!cartItems[itemId]) {
@@ -22,7 +23,7 @@ const StoreContextProvider = (props) => {
         { itemId },
         { headers: { token } }
       );
-      toast.success("Product added to cart")
+      toast.success("Product added to cart");
     }
   };
 
@@ -34,7 +35,7 @@ const StoreContextProvider = (props) => {
         { itemId },
         { headers: { token } }
       );
-      toast.info("Product removed from cart")
+      toast.info("Product removed from cart");
     }
   };
 
@@ -50,21 +51,32 @@ const StoreContextProvider = (props) => {
   };
 
   const fetchFoodList = async () => {
-    const response = await axios.get(`${url}/api/food/list`);
-    setFoodList(response.data.data);
+    setLoading(true); // 🔹 start loading
+    try {
+      const response = await axios.get(`${url}/api/food/list`);
+      setFoodList(response.data.data);
+    } catch (error) {
+      console.error("Error fetching food list:", error);
+    } finally {
+      setLoading(false); // 🔹 stop loading
+    }
   };
 
-  const loadCartData = async(token)=>{
-    const response = await axios.post(`${url}/api/cart/get` , {} , {headers:{token}})
-    setCartItems(response.data.cartData);
-  }
+  const loadCartData = async (token) => {
+    try {
+      const response = await axios.post(`${url}/api/cart/get`, {}, { headers: { token } });
+      setCartItems(response.data.cartData);
+    } catch (error) {
+      console.error("Error loading cart data:", error);
+    }
+  };
 
   useEffect(() => {
-    async function loadData(params) {
-      fetchFoodList();
+    async function loadData() {
+      await fetchFoodList();
       if (localStorage.getItem("token")) {
         setToken(localStorage.getItem("token"));
-        await loadCartData(localStorage.getItem("token"))
+        await loadCartData(localStorage.getItem("token"));
       }
     }
     loadData();
@@ -80,7 +92,9 @@ const StoreContextProvider = (props) => {
     url,
     token,
     setToken,
+    loading, // 🔹 expose loading state
   };
+
   return (
     <StoreContext.Provider value={contextValue}>
       {props.children}
