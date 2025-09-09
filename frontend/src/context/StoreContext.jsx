@@ -56,7 +56,7 @@ const StoreContextProvider = (props) => {
       const response = await axios.get(`${url}/api/food/list`);
       setFoodList(response.data.data);
     } catch (error) {
-      console.error("Error fetching food list:", error);
+      console.error("Error to fetch food list:", error);
     } finally {
       setLoading(false); // 🔹 stop loading
     }

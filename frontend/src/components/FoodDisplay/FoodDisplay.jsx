@@ -9,7 +9,7 @@ const FoodDisplay = ({ category }) => {
   if (loading) {
     return (
       <div className="food-display-loading">
-        <p>Fetching data from database...</p>
+        <p>Fetching Data From Database...</p>
       </div>
     );
   }
